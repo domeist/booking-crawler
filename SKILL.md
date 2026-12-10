@@ -31,13 +31,14 @@ If a run reports missing system libraries (Linux), ask the user to run
 ## 2. Run
 
 ```bash
-.venv/bin/booking-crawler "<property URL>" -o /absolute/path/to/<property-name>.txt
+.venv/bin/booking-crawler "<property URL>" --headless -o /absolute/path/to/<property-name>.txt
 ```
 
 - Save the report in the user's working folder, not in the tool's folder.
-- A browser window opens. That is expected. Add `--headless` only if there is no display.
+- Run with `--headless` first, so no window appears.
 - Large properties take several minutes, so allow a long timeout.
-- On a bot check, ask the user to solve it in the window, then run again. Don't retry in a loop.
+- On a bot check, tell the user a browser window is about to open, run once without `--headless`,
+  and ask them to solve the check there. Don't retry in a loop.
 - If no reviews come back, try once with `--mode standard`.
 
 ## 3. Answer
