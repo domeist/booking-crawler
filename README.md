@@ -1,6 +1,8 @@
 # Booking Crawler
 
 [![CI](https://github.com/domeist/booking-crawler/actions/workflows/ci.yml/badge.svg)](https://github.com/domeist/booking-crawler/actions/workflows/ci.yml)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 
 **Get every guest review of a Booking.com property into one text file, then ask an AI what guests
 really think.**
