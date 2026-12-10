@@ -2,9 +2,12 @@
 
 import asyncio
 
+from playwright.async_api import Error as PlaywrightError
+
 from booking_crawler.reviews_dom import (
     compose_stay,
     extract_cards_on_page,
+    paginate_reviews,
     parse_avatar,
     parse_review_date,
     parse_score,
@@ -72,6 +75,26 @@ def test_whitespace_inside_review_text_is_collapsed():
         {'[data-testid="review-positive-text"]': "Lovely   place\n\n  by the sea"}
     )
     assert review["pros"] == "Lovely place by the sea"
+
+
+def test_a_browser_error_mid_pagination_keeps_the_reviews_already_read(monkeypatch):
+    async def no_delay(*args):
+        pass
+
+    class DyingPage(FakePage):
+        async def wait_for_selector(self, *args, **kwargs):
+            pass
+
+        async def evaluate(self, script, *args):
+            raise PlaywrightError("page crashed")
+
+    monkeypatch.setattr("booking_crawler.reviews_dom.human_delay", no_delay)
+    class ReadableCard(FakeCard):
+        async def inner_text(self, timeout=None):
+            return "card"
+
+    page = DyingPage({}, [ReadableCard(FULL_CARD)])
+    assert len(asyncio.run(paginate_reviews(page))) == 1
 
 
 def test_parse_avatar_splits_reviewer_and_country():

@@ -96,7 +96,7 @@ Tracking codes are removed from the link saved in the file.
 | `-o`, `--output PATH` | Where to save the report. Default: `results/<property-name>.txt` |
 | `--mode standard` | Click through the reviews page by page. Much slower, but a good fallback |
 | `--headless` | No browser window. More likely to be blocked |
-| `--debug` | Save a screenshot and the page source, for bug reports |
+| `--debug` | Save a screenshot and the page source. These can contain your session details, so don't post them publicly |
 | `--traceback` | Show the full error, for bug reports |
 | `--version` | Print the version |
 
@@ -106,7 +106,7 @@ Tracking codes are removed from the link saved in the file.
 |---|---|
 | "Chromium is not installed" | `python -m playwright install chromium` |
 | Bot check | Run without `--headless`, solve it in the browser window, then run again. Wait a while between repeat runs |
-| No reviews, or blank ones | Try `--mode standard`. If that fails, [open an issue](https://github.com/domeist/booking-crawler/issues) with the `--debug` files |
+| No reviews, or blank ones | Try `--mode standard`. If that fails, [open an issue](https://github.com/domeist/booking-crawler/issues) describing the problem. Don't attach the `--debug` files publicly: they can contain your Booking.com session details |
 | Dates or property type look wrong | Use the English (`.en-gb.html`) link |
 
 ## How it works

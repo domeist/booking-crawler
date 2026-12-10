@@ -205,23 +205,29 @@ async def paginate_reviews(page: Page, *, on_progress=None) -> list[dict]:
         if on_progress:
             on_progress(len(reviews), None)
 
-        fresh = deduplicate(await extract_cards_on_page(page), seen)
-        reviews.extend(fresh)
-        duplicate_pages = 0 if fresh else duplicate_pages + 1
-        if duplicate_pages >= 2:
-            break
-
         try:
-            first_card = await page.locator(REVIEW_CARD_SELECTOR).first.inner_text(timeout=2000)
-        except PlaywrightError:
-            first_card = ""
+            fresh = deduplicate(await extract_cards_on_page(page), seen)
+            reviews.extend(fresh)
+            duplicate_pages = 0 if fresh else duplicate_pages + 1
+            if duplicate_pages >= 2:
+                break
 
-        if not await page.evaluate(_CLICK_NEXT_JS):
+            try:
+                first_card = await page.locator(REVIEW_CARD_SELECTOR).first.inner_text(timeout=2000)
+            except PlaywrightError:
+                first_card = ""
+
+            if not await page.evaluate(_CLICK_NEXT_JS):
+                break
+            if first_card:
+                await _wait_for_new_page(page, first_card)
+            else:
+                await human_delay(2.0, 3.0)
+        except PlaywrightError:
+            # A browser hiccup must not throw away the pages already read.
+            if not reviews:
+                raise
             break
-        if first_card:
-            await _wait_for_new_page(page, first_card)
-        else:
-            await human_delay(2.0, 3.0)
 
     if on_progress:
         on_progress(len(reviews), None)
